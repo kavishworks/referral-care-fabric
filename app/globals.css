@@ -1,26 +1,53 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+:root{
+  /* Lightning-inspired palette */
+  --bg:#f3f3f3;
+  --surface:#ffffff;
+  --surface-2:#f8f9fb;
+  --border:#e5e5e5;
+  --border-2:#d8dde6;
+  --ink:#181818;
+  --ink-2:#3e3e3c;
+  --mut:#706e6b;
+  --mut-2:#969492;
+  --brand:#0176d3;
+  --brand-dk:#014486;
+  --brand-hd1:#032d60;
+  --brand-hd2:#0b5cab;
+  --provider:#0176d3;
+  --payer:#0b827c;
+  --sched:#5867e8;
+  --ok:#2e844a;
+  --ok-bg:#ecfbf1;
+  --ok-bd:#91db8b;
+  --warn:#a86403;
+  --warn-bg:#fef5e7;
+  --warn-bd:#f5cf7a;
+  --bad:#ba0517;
+  --bad-bg:#fdecef;
+  --bad-bd:#f5a4ab;
+  --info-bg:#eef4ff;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+*{box-sizing:border-box}
+html,body{padding:0;margin:0}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"Salesforce Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  font-size:13px;
+  line-height:1.4;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+::-webkit-scrollbar{width:12px;height:12px}
+::-webkit-scrollbar-thumb{background:#c9c7c5;border-radius:8px;border:3px solid var(--bg)}
+::-webkit-scrollbar-track{background:transparent}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
+@keyframes rowin{from{opacity:0;transform:translateX(-4px)}to{opacity:1;transform:none}}
+@keyframes flow{to{stroke-dashoffset:-16}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes barspin{to{transform:rotate(360deg)}}
+@keyframes shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
